@@ -1,0 +1,28 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Logs
+*logs.
+
+# IDE / editor configs
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Allow SQL dumbs (don't ignore them)
+!*.sql
+!*.sqlite3
+
