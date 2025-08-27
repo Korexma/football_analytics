@@ -1,0 +1,44 @@
+2025-08-03 10:20:19,425 — DEBUG — api.team_stats.service — 
+        SELECT 
+            team_id,
+            team_name,
+            season,
+            COUNT(*) AS matches_played,
+            SUM(goals_scored) AS goals_scored,
+            SUM(goals_conceded) AS goals_conceded,
+            SUM(win) AS wins,
+            SUM(loss) AS losses,
+            SUM(draw) AS draws
+
+            FROM (
+                -- Home side perspective
+                SELECT
+                    t.team_api_id AS team_id,
+                    t.team_long_name AS team_name,
+                    m.season,
+                    m.home_team_goal AS goals_scored,
+                    m.away_team_goal AS goals_conceded,
+                    CASE WHEN m.home_team_goal > m.away_team_goal THEN 1 ELSE 0 END AS win,
+                    CASE WHEN m.home_team_goal < m.away_team_goal THEN 1 ELSE 0 END AS loss,
+                    CASE WHEN m.home_team_goal = m.away_team_goal THEN 1 ELSE 0 END AS draw
+                FROM Matches m
+                JOIN Team t ON t.team_api_id = m.home_team_api_id
+
+                UNION ALL
+
+                -- Away side perspective
+                SELECT
+                    t.team_api_id AS team_id,
+                    t.team_long_name AS team_name,
+                    m.season,
+                    m.away_team_goal AS goals_scored,
+                    m.home_team_goal AS goals_conceded,
+                    CASE WHEN m.away_team_goal > m.home_team_goal THEN 1 ELSE 0 END AS win,
+                    CASE WHEN m.away_team_goal < m.home_team_goal THEN 1 ELSE 0 END AS loss,
+                    CASE WHEN m.away_team_goal = m.home_team_goal THEN 1 ELSE 0 END AS draw
+                FROM Matches m
+                JOIN Team t ON t.team_api_id = m.away_team_api_id
+            ) AS all_matches
+            GROUP BY team_id, team_name, season
+            ORDER BY team_id, season;
+        

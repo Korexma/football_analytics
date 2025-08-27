@@ -1,0 +1,9 @@
+2025-08-03 09:26:28,012 — ERROR — api.team_stats.service —  Error Fetching team stats: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS wins,
+            SUM(CASE
+                WHEN (t.team_api_id = m.home_tea' at line 10
+2025-08-03 09:26:44,161 — ERROR — api.team_stats.service —  Error Fetching team stats: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS wins,
+            SUM(CASE
+                WHEN (t.team_api_id = m.home_tea' at line 10
+2025-08-03 09:26:45,352 — ERROR — api.team_stats.service —  Error Fetching team stats: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS wins,
+            SUM(CASE
+                WHEN (t.team_api_id = m.home_tea' at line 10

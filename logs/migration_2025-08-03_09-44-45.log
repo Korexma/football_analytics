@@ -1,0 +1,2 @@
+2025-08-03 09:45:26,723 — ERROR — api.team_stats.service —  Error Fetching team stats: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '--- Group by team and season ---
+        --- Order by team and season for consis' at line 49

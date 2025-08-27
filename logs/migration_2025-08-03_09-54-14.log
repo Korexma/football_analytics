@@ -1,0 +1,56 @@
+2025-08-03 09:54:36,568 — DEBUG — api.team_stats.service — 
+        SELECT 
+            t.team_api_id AS team_id, 
+            t.team_long_name AS team_name, 
+            m.season,
+            COUNT(*) AS matches_played,
+
+            ----- Conditional aggregation to compute goals scored, conceded, wins, losses, and draws -----
+
+            --- Goals scored
+            SUM(
+                CASE 
+                    WHEN t.team_api_id = m.home_team_api_id THEN m.home_team_goal
+                    ELSE m.away_team_goal 
+                END
+            ) AS goals_scored,
+
+            --- Goals conceded
+            SUM(
+                CASE 
+                    WHEN t.team_api_id = m.home_team_api_id THEN m.away_team_goal 
+                    ELSE m.home_team_goal 
+                END
+            ) AS goals_conceded,
+
+            --- Wins
+            SUM(
+                CASE
+                    WHEN (t.team_api_id = m.home_team_api_id AND m.home_team_goal > m.away_team_goal)
+                    OR   (t.team_api_id = m.away_team_api_id AND m.away_team_goal > m.home_team_goal) 
+                    THEN 1 ELSE 0
+                END
+            ) AS wins,
+
+            --- Losses
+            SUM(
+                CASE
+                    WHEN (t.team_api_id = m.home_team_api_id AND m.home_team_goal < m.away_team_goal)
+                    OR   (t.team_api_id = m.away_team_api_id AND m.away_team_goal < m.home_team_goal) 
+                    THEN 1 ELSE 0
+                END
+            ) AS losses,
+
+            --- Draws
+            SUM(
+                CASE 
+                    WHEN m.home_team_goal = m.away_team_goal 
+                    THEN 1 ELSE 0
+                END
+            ) AS draws
+
+        FROM Matches m
+        JOIN Team t ON t.team_api_id = m.home_team_api_id OR t.team_api_id = m.away_team_api_id
+        GROUP BY t.team_api_id, t.team_long_name, m.season
+        ORDER BY t.team_api_id, m.season;
+        

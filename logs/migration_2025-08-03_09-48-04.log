@@ -1,0 +1,1 @@
+2025-08-03 09:48:28,846 — ERROR — api.team_stats.service —  Error Fetching team stats: 1055 (42000): Expression #2 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'football_data.t.team_long_name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by

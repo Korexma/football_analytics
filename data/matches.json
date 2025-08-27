@@ -1,0 +1,21 @@
+[
+    {
+        "match_id": 1,
+        "date": "2022-08-12",
+        "home_team": "Arsenal",
+        "away_team": "Leicester City",
+        "home_team_score": 2,
+        "away_team_score": 1,
+        "venue": "Emirates Stadium"
+    },
+    {
+        "match_id": 2,
+        "date": "2022-08-13",
+        "home_team": "Chelsea",
+        "away_team": "Everton",
+        "home_team_score": 1,
+        "away_team_score": 1,
+        "venue": "Stamford Bridge"
+    }
+    
+]

@@ -1,0 +1,2 @@
+2025-08-03 09:40:08,048 — ERROR — api.team_stats.service —  Error Fetching team stats: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM Match m
+        JOIN Team t ON t.team_api_id = m.home_team_api_id OR t.team' at line 51
