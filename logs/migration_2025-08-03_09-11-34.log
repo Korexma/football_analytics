@@ -1,4 +1,0 @@
-2025-08-03 09:13:11,340 — ERROR — api.team_stats.service —  Error Fetching team stats: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '*) AS matches_played,
-            SUM(CASE WHEN t.team_api_id = m.home_team_api_' at line 3
-2025-08-03 09:13:20,099 — ERROR — api.team_stats.service —  Error Fetching team stats: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '*) AS matches_played,
-            SUM(CASE WHEN t.team_api_id = m.home_team_api_' at line 3
