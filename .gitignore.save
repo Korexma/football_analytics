@@ -23,8 +23,8 @@ ENV/
 Thumbs.db
 
 # SQL dumbs
-.sql
-.sqlite3
-.sqlite
+*.sql
+*.sqlite3
+*.sqlite
 
 
